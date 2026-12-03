@@ -146,6 +146,9 @@ public final class VMInstance extends VMConfig {
         // The one place every transition passes through, so the foreground service a peripheral
         // may need is raised and dropped from the same edge the guest device appears on.
         PeripheralForegroundControl.refresh(store);
+        // Same edge for the GPU: keep the host GPU awake across screen-off while any VM runs, so
+        // the guest's virtio-gpu commands are never starved into a TDR (0x116).
+        GpuWakeLockControl.refresh(store);
         // Same edge for the host USB devices this VM borrowed. Fully guarded: a state change is
         // never allowed to fail because of what the manager did with them.
         try {
